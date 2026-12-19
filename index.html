@@ -752,6 +752,7 @@ html:not(.js) .tabs{display:none}
 @media (min-width:760px){.revs{grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:none}.rv:first-child{grid-row:auto}}
 .rv:first-child img{max-width:none}
 .nb{white-space:nowrap}
+.hole{margin:0 4px}
 </style>
 </head>
 <body>
@@ -1028,7 +1029,7 @@ function pdfInit(){
       if(q.classList.contains('done')) return;
       if(i !== ok){ b.classList.add('bad'); if(anim) G.fromTo(b, {x:-6}, {x:0, duration:.5, ease:'elastic.out(1.2,.25)'}); return; }
       b.classList.add('ok'); q.classList.add('done'); h.textContent = b.textContent; say(q.dataset.sayFull);
-      if(anim) G.fromTo(h, {y:26, scale:.6}, {y:0, scale:1, duration:.6, ease:'back.out(2)'});
+      if(anim) G.fromTo(h, {y:26, scale:.6}, {y:0, scale:1, duration:.6, ease:'back.out(2)', overwrite:true});
     }; }); });
 
   if(!anim) return;
